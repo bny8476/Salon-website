@@ -20,7 +20,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "razorpay.webhook.secret=dummy_webhook_secret")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 @Transactional
