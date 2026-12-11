@@ -18,11 +18,11 @@ jobs:
       - name: Ping backend health endpoint
         run: |
           URL="https://salon-website-8qqu.onrender.com/actuator/health"
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 "$URL" || echo "000")
             echo "Attempt $i: HTTP $code"
             [ "$code" = "200" ] && exit 0
-            sleep 15
+            sleep 30
           done
           echo "Backend did not return 200"
           exit 1
